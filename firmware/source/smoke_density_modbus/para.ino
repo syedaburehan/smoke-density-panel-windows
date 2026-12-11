@@ -1,9 +1,12 @@
 float getSupplyVolts() {
-  ads.setVoltageReference(REF_EXTERNAL);
+  ads.setVoltageReference(REF_INTERNAL);
   digitalWrite(PIN_A, LOW);
   digitalWrite(PIN_B, LOW);
   delay(50);
-  float volts = 3.59 + ads.readDifferential_2_3()  * 3.3 / pow(2, 23);
+  // Lamp supply: single-ended AIN1 (to AGND, internal 2.048 V reference),
+  // lamp volts = 3.6 + ADC volts x 4
+  float adcVolts = ads.readSingleEnded(1) * 2.048 / pow(2, 23);
+  float volts = 3.6 + adcVolts * 4.0;
 
   //if ( abs(volts - pre_volts) >= 0.2);  pre_volts = volts;
   //volts = 0.99 * pre_volts + 0.01 * volts;
@@ -21,7 +24,8 @@ float getSupplyVolts() {
 
 int getMV() {
   ads.setVoltageReference(REF_INTERNAL);
-  return ads.readDifferential_0_1() * 2.048 / pow(2, 23) * 1000.0;
+  // Photocell: single-ended AIN0 (to AGND, internal 2.048 V reference), in mV
+  return ads.readSingleEnded(0) * 2.048 / pow(2, 23) * 1000.0;
 }
 
 

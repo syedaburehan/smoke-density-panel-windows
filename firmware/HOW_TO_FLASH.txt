@@ -1,7 +1,9 @@
 SMOKE DENSITY CONTROLLER - FIRMWARE FLASHING (ESP32, 4 MB flash)
 =================================================================
 
-Firmware: smoke_density_modbus, 2026-11-26
+Firmware: smoke_density_modbus, 2026-12-11
+  - Photocell read single-ended on AIN0; lamp supply read single-ended on AIN1
+    (internal 2.048 V reference), lamp volts = 3.6 + ADC volts x 4 (PT100 stays differential AIN2-AIN3)
   - Modbus range-check fixes, SDR hold after test end
   - Register 20 = test duration (0 = 240 s default, 2400 = 40 min transmission test)
 
@@ -43,5 +45,5 @@ SHA-256 CHECKSUMS
 f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0  boot_app0_0xe000.bin
 2e27030a8835b165326eff0f39c078cf971b9e2e7d179f76d7a9a13066270f6c  bootloader_0x1000.bin
 efba4421982bd177695a2e2091828fe3b6aa42076be3844a84f0fb08085cead4  partitions_0x8000.bin
-902e50e70e28e1065a45d53091a4786dba1ecc2180c709a20f9720854bc72ddf  smoke_density_modbus_app_0x10000.bin
-5ec860dc896f35f0ebc53775d1a0fed1307ded1e2fc6413cc440c779b64442cd  smoke_density_modbus_full_0x0.bin
+34c44377769682cbb04f199e9caa59d87b40110ed40fe379a12cd106835934bf  smoke_density_modbus_app_0x10000.bin
+8bca6cea3a2dd110364da6e874e736d810b5fcfaf9fcaada361ca97861a3c970  smoke_density_modbus_full_0x0.bin
