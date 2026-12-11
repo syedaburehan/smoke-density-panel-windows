@@ -4,9 +4,9 @@ float getSupplyVolts() {
   digitalWrite(PIN_B, LOW);
   delay(50);
   // Lamp supply: single-ended AIN1 (to AGND, internal 2.048 V reference),
-  // lamp volts = 3.6 + ADC volts x 4
+  // lamp volts = 3.6 + ADC volts x 4.356
   float adcVolts = ads.readSingleEnded(1) * 2.048 / pow(2, 23);
-  float volts = 3.6 + adcVolts * 4.0;
+  float volts = 3.6 + adcVolts * 4.356;
 
   //if ( abs(volts - pre_volts) >= 0.2);  pre_volts = volts;
   //volts = 0.99 * pre_volts + 0.01 * volts;
